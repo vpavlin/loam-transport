@@ -1,6 +1,6 @@
 # 24. Loam owns the RLN membership, and shows the quota
 
-- **Status:** proposed
+- **Status:** accepted (2026-12-04)
 - **Date:** 2026-12-04
 - **Builds on:** [0018](0018-rln-readiness-traffic-under-rate-limiting-nullifier.md) (RLN readiness)
 
