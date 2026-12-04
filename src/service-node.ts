@@ -22,6 +22,7 @@ export class ServiceNode implements UnderlyingNode {
   private txDiag: any;
   private ready = false;
   private route: (topic: string, payload: any, meta?: RxMeta) => boolean = () => false;
+  rln: any = null;          // last RLN summary from Loam's metrics (used/limit/proofs/medianMs/endsInSec)
   private features = 0;   // what the Loam service agreed to (setClientFeatures): 1 = network-timestamp meta
   private listenerAttached = false;
   private reconnectTimer: any = null;
@@ -202,6 +203,8 @@ export class ServiceNode implements UnderlyingNode {
       this.nodeDown = typeof m.peers !== "number";   // bound but node/JS not reporting
       if (typeof m.peers === "number") { this.counters.peers = m.peers; this.sawNodeUp = true; }
       if (typeof m.mesh === "number") this.counters.mesh = m.mesh;
+      // Loam 0.0.78+: the phone's RLN quota (shared by every app) — shown in LoamDebug.
+      if (m.rln && typeof m.rln === "object") this.rln = m.rln;
       // Proxy the shared node's BLE bearer (Loam >= 0.0.41 sends `ble`). A client runs no mesh of its
       // own, so without this it saw peers 0 over Bluetooth-only and showed "Not connected to Loam"
       // while Bluetooth was carrying its sync. A nearby BLE peer counts as reachability.

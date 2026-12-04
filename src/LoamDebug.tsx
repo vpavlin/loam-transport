@@ -97,6 +97,12 @@ export function LoamDebug({
       "ble delivered": c.bleRxDelivered, "ble dropped": c.bleRxDropped,
     }],
   ];
+  // RLN (Loam 0.0.78+): every message any app sends costs one of the phone's quota per 10-min window.
+  const rln = safe(() => (t as any).loamRln?.()) as any;
+  if (rln) sections.push(["rln (all apps)", {
+    used: `${rln.used ?? "?"}/${rln.limit ?? "?"}`, "window ends in": rln.endsInSec != null ? `${rln.endsInSec} s` : "—",
+    proofs: rln.proofs ?? "—", "proof ms (median)": rln.medianMs ?? "—", errors: rln.errors ?? 0, "loam sends": rln.byApp ?? "—",
+  }]);
   const tele = safe(() => (t as any).telemetryStatus?.()) as any;
   if (tele && tele.enabled) sections.push(["telemetry", {
     buffered: tele.buffered, "last flush": tele.lastFlush || "—", "last err": tele.lastError || "—", topic: tele.topic || "—",

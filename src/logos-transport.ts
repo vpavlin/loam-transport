@@ -224,6 +224,8 @@ export async function serviceDiag(): Promise<string> {
 
 export function deliveryAvailable(): boolean { return RealNode.available() || ServiceNode.available(); }
 export function getStoreInfo(): string { return backend ? backend.storeInfo : ""; }
+/** The phone's RLN quota as Loam reports it (shared node only; null on an older Loam or an own node). */
+export function loamRln(): any { return backend && (backend as any).rln ? (backend as any).rln : null; }
 /** For diagnostics (the Loam app's status dump): the node's joined and pending topics; null on a service client. */
 export function nodeTopicState(): { joined: string[]; pending: string[] } | null {
   return backend instanceof RealNode ? backend.topicState() : null;
